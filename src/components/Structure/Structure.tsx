@@ -1,52 +1,65 @@
-import { MessageCircle } from 'lucide-react';
+import { CalendarDays, MessageCircle, Trophy, Users } from 'lucide-react';
 import { Button } from '../Button/Button';
-import { CtaBanner } from '../CtaBanner/CtaBanner';
-import { SectionHeading } from '../SectionHeading/SectionHeading';
-import { StructureCard } from './StructureCard';
-import { structureContent, whatsappUrl } from '../../config/site';
+import { locationContent, structureContent, venueDetails, whatsappUrl } from '../../config/site';
 import styles from './Structure.module.scss';
 
+const icons = { locacao: CalendarDays, treinos: Trophy, grupos: Users } as const;
+
 export function Structure() {
-  const { pillars, banner } = structureContent;
+  const { title, description, services, photo } = structureContent;
+  const { courtCount, openingDays } = venueDetails;
 
   return (
     <section id="estrutura" className={styles.section} aria-labelledby="structure-title">
       <div className={styles.container}>
-        <SectionHeading
-          id="structure-title"
-          eyebrow={structureContent.eyebrow}
-          title={
-            <>
-              {structureContent.titleStart}{' '}
-              <span className={styles.highlight}>{structureContent.titleHighlight}</span>
-            </>
-          }
-          description={structureContent.description}
-        />
-
-        <ul className={styles.grid}>
-          {pillars.map((pillar, index) => (
-            <li key={pillar.id} className={`${styles.item} ${index === 0 ? styles.first : ''}`}>
-              <StructureCard pillar={pillar} index={index} total={pillars.length} />
-            </li>
-          ))}
-        </ul>
+        <div className={styles.intro}>
+          <div>
+            <h2 id="structure-title" className={styles.statement}>{title}</h2>
+            <p className={styles.description}>{description}</p>
+          </div>
+          <ul className={styles.services}>
+            {services.map((service) => {
+              const Icon = icons[service.id];
+              return (
+                <li key={service.id}>
+                  <Icon aria-hidden="true" />
+                  <div>
+                    <strong>{service.title}</strong>
+                    <p>{service.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
         <div className={styles.banner}>
-          <CtaBanner
-            title={banner.title}
-            description={banner.description}
-            action={
-              <Button
-                href={whatsappUrl}
-                variant="dark"
-                external
-                icon={<MessageCircle aria-hidden="true" />}
-              >
-                {banner.cta}
+          <img className={styles.photo} src={photo.src} alt={photo.alt} width={1080} height={720} loading="lazy" decoding="async" />
+          <div className={styles.booking}>
+            <h3>Reserve sua quadra.</h3>
+            <div>
+              <p>Consulte os horários disponíveis.</p>
+              <Button href={whatsappUrl} external icon={<MessageCircle aria-hidden="true" />}>
+                Reservar pelo WhatsApp
               </Button>
-            }
-          />
+            </div>
+          </div>
+          <dl className={styles.stats}>
+            {courtCount !== null && (
+              <div>
+                <dt>{courtCount === 1 ? 'Quadra' : 'Quadras'}</dt>
+                <dd className={styles.count}>{courtCount}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Dias de jogo</dt>
+              <dd>{openingDays}</dd>
+            </div>
+            <div>
+              <dt>Belo Horizonte</dt>
+              <dd>{locationContent.neighborhood}</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

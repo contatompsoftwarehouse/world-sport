@@ -3,31 +3,20 @@ import styles from './SectionHeading.module.scss';
 
 interface SectionHeadingProps {
   id: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
-  description: string;
-  action?: ReactNode;
-  tone?: 'dark' | 'light';
+  description?: string;
+  centered?: boolean;
 }
 
-export function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  description,
-  action,
-  tone = 'dark',
-}: SectionHeadingProps) {
+export function SectionHeading({ id, eyebrow, title, description, centered = false }: SectionHeadingProps) {
   return (
-    <header className={`${styles.heading} ${tone === 'light' ? styles.light : ''}`}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
-      <h2 id={id} className={styles.title}>
-        {title}
-      </h2>
-      <div className={styles.side}>
-        <p className={styles.description}>{description}</p>
-        {action && <div className={styles.action}>{action}</div>}
+    <header className={centered ? `${styles.heading} ${styles.centered}` : styles.heading}>
+      <div>
+        {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+        <h2 id={id} className={styles.title}>{title}</h2>
       </div>
+      {description && <p className={styles.description}>{description}</p>}
     </header>
   );
 }

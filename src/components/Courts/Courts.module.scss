@@ -1,82 +1,140 @@
-
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 
 .section {
+  @include section;
   position: relative;
-  padding-block: 88px calc(48px + var(--section-edge));
-  overflow: hidden;
-  background-color: $color-pure-white;
-  color: $color-deep-navy;
+  padding-block-start: clamp(3.25rem, 6vw, 5.5rem);
 
-  @include respond-to(lg) {
-    padding-block: 120px calc(56px + var(--section-edge));
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: auto 0 0;
+    height: 1px;
+    background: $line;
+  }
+
+  &::after {
+    inset: auto auto -2px 50%;
+    z-index: 1;
+    width: clamp(2.5rem, 6vw, 4.5rem);
+    height: 5px;
+    background: $lime;
+    transform: translateX(-50%) skewX(-28deg);
+  }
+}
+.container { @include container; }
+.track {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin: -5px;
+  padding: 5px;
+  scroll-padding-inline: 5px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  @media (pointer: fine) {
+    cursor: grab;
+    user-select: none;
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
   }
 }
 
-.container {
-  @include container;
-}
-
-.heading {
+.cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 48px;
-  margin-bottom: 52px;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 18rem);
+  gap: .75rem;
 
-  @media (max-width: 767px) {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 36px;
+  > li { scroll-snap-align: start; }
+
+  @media (min-width: $breakpoint-md) {
+    grid-auto-columns: clamp(15rem, 21vw, 18rem);
   }
 }
 
-.headingMain {
-  min-width: 0;
-  max-width: 760px;
-}
-
-.title {
-  max-width: 740px;
-  font-family: $font-display;
-  font-size: clamp(3.2rem, 7vw, 6.5rem);
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-}
-
-.highlight {
-  color: $color-sport-orange-hover;
-}
-
-.headingAside {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 24px;
-  padding-bottom: 6px;
-
-  > a {
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 767px) {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 20px;
-  }
-}
-
-.description {
-  max-width: 300px;
-  color: rgba($color-deep-navy, 0.8);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.carouselArea {
+.card {
   position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 345px;
+  height: 100%;
+  aspect-ratio: 7 / 10;
+  overflow: clip;
+  border-radius: $radius-lg;
+  background: $dark;
+  color: $white;
+  --focus-ring: #{$lime};
+
+  img, &::before, &::after { position: absolute; }
+
+  img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  &[id='futsal'] img { object-position: 40% center; }
+  &[id='basquete'] img { object-position: 62% center; }
+
+  &::before {
+    content: '';
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, transparent 22%, rgba($ink, .3) 44%, rgba($ink, .94) 83%, $ink);
+  }
+
+  &::after {
+    content: '';
+    inset: 7px;
+    border: 1px solid rgba($white, .68);
+    border-radius: calc(#{$radius-lg} - 7px);
+    pointer-events: none;
+  }
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding: 1.3rem;
+
+  h3 { font-size: clamp(2.5rem, 4vw, 3.25rem); }
+  p { color: #edf0ef; font-size: .9375rem; }
+  a { margin-top: .25rem; }
+}
+
+.controls {
+  display: flex;
+  justify-content: end;
+  gap: .5rem;
+  margin-top: .75rem;
+
+  button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    background: $white;
+    color: $ink;
+    cursor: pointer;
+
+    &[aria-disabled='false']:hover { border-color: $ink; background: $lime; }
+    &[aria-disabled='true'] { background: transparent; color: $muted; cursor: default; }
+  }
+
+  svg { width: 20px; height: 20px; }
 }

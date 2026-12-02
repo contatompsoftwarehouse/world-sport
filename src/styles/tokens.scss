@@ -1,41 +1,21 @@
-// Cores principais
-$color-deep-navy: #172b4d;
-$color-sport-orange: #f47b35;
-$color-sport-orange-hover: #e06722;
-$color-pure-white: #ffffff;
-$color-soft-gray: #f3f5f7;
-
-// Cores complementares — Pastel
-$color-sky-pastel: #dce8f4;
-$color-peach-pastel: #fce5d5;
-$color-mint-pastel: #e5ede7;
-
-// Tipografia
-$font-display: 'Barlow Condensed', sans-serif;
-$font-body: 'Inter', sans-serif;
-
-// Border radius
+$ink: #111619;
+$dark: #171e22;
+$raised: #242d31;
+$paper: #f4f5ee;
+$white: #fff;
+$lime: #d5fa48;
+$lime-hover: #e4ff83;
+$muted: #4f5a5b;
+$muted-dark: #b5c0c2;
+$line: #dcded4;
+$line-dark: #364146;
+$focus: #315c2e;
+$font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+$font-body: 'Inter', system-ui, sans-serif;
 $radius-sm: 6px;
 $radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 24px;
-$radius-pill: 9999px;
-
-// Layout e espaçamento
-$container-max-width: 1200px;
-$section-spacing-mobile: 56px;
-$section-spacing-desktop: 80px;
-
-// Sombras (azul-escuro com baixa opacidade)
-$shadow-card: 0 10px 25px rgba(23, 43, 77, 0.08);
-$shadow-elevated: 0 16px 36px rgba(23, 43, 77, 0.12);
-
-// Breakpoints (Mobile First)
+$radius-lg: 18px;
+$container: 1260px;
+$section-space: clamp(3.75rem, 8vw, 7rem);
 $breakpoint-md: 768px;
 $breakpoint-lg: 1024px;
-
-$color-sport-orange-light: #f89a60;
-$color-navy-dark: #0f1f3b;
-
-$header-height-mobile: 80px;
-$header-height-desktop: 96px;

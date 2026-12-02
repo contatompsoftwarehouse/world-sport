@@ -1,10 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { unsplashSrc, unsplashSrcSet } from '../../config/images';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { galleryContent, type GalleryItem } from '../../config/site';
 import styles from './Lightbox.module.scss';
-
-const PHOTO_WIDTHS = [768, 1280, 1920] as const;
 
 interface LightboxProps {
   items: readonly GalleryItem[];
@@ -16,7 +13,7 @@ interface LightboxProps {
 export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { lightbox } = galleryContent;
-  const current = items[index ?? 0];
+  const current = index === null ? null : items[index];
   const total = items.length;
 
   useEffect(() => {
@@ -32,17 +29,13 @@ export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      go(1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      go(-1);
-    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    go(event.key === 'ArrowRight' ? 1 : -1);
   };
 
   const onBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (!(event.target as HTMLElement).closest('[data-lightbox-ui]')) onClose();
+    if (event.target === event.currentTarget) onClose();
   };
 
   return (
@@ -54,56 +47,33 @@ export function Lightbox({ items, index, onChange, onClose }: LightboxProps) {
       onKeyDown={onKeyDown}
       onClick={onBackdropClick}
     >
-      <button
-        type="button"
-        className={`${styles.button} ${styles.close}`}
-        data-lightbox-ui
-        aria-label={lightbox.close}
-        onClick={onClose}
-      >
-        <X aria-hidden="true" />
-      </button>
+      <div className={styles.viewer}>
+        <div className={styles.toolbar}>
+          <span>{lightbox.label}</span>
+          <button type="button" className={styles.button} aria-label={lightbox.close} onClick={onClose}>
+            <X aria-hidden="true" />
+          </button>
+        </div>
 
-      <div className={styles.stage}>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.previous}`}
-          data-lightbox-ui
-          aria-label={lightbox.previous}
-          onClick={() => go(-1)}
-        >
-          <ArrowLeft aria-hidden="true" />
-        </button>
+        {current && <img key={current.id} className={styles.image} src={current.src} alt={current.alt} />}
 
-        {index !== null && current && (
-          <img
-            key={current.id}
-            className={styles.image}
-            data-lightbox-ui
-            src={unsplashSrc(current.photoId, 1280)}
-            srcSet={unsplashSrcSet(current.photoId, PHOTO_WIDTHS)}
-            sizes="92vw"
-            alt={current.alt}
-          />
-        )}
-
-        <button
-          type="button"
-          className={`${styles.button} ${styles.next}`}
-          data-lightbox-ui
-          aria-label={lightbox.next}
-          onClick={() => go(1)}
-        >
-          <ArrowRight aria-hidden="true" />
-        </button>
+        <div className={styles.navigation}>
+          <button type="button" className={styles.button} aria-label={lightbox.previous} onClick={() => go(-1)}>
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <p className={styles.caption} aria-live="polite">
+            {index !== null && (
+              <>
+                <span className={styles.count}>{index + 1} de {total}</span>
+                {current?.alt}
+              </>
+            )}
+          </p>
+          <button type="button" className={styles.button} aria-label={lightbox.next} onClick={() => go(1)}>
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
       </div>
-
-      <p className={styles.caption} data-lightbox-ui aria-live="polite">
-        <span className={styles.count}>
-          {String((index ?? 0) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
-        {current?.alt}
-      </p>
     </dialog>
   );
 }

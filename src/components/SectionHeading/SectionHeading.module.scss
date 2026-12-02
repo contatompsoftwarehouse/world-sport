@@ -2,82 +2,31 @@
 @use '../../styles/mixins' as *;
 
 .heading {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: minmax(0, 1fr);
-
-  @include respond-to(lg) {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas:
-      'eyebrow eyebrow'
-      'title side';
-    column-gap: 64px;
-    row-gap: 24px;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
 }
 
 .eyebrow {
   @include eyebrow;
+  margin-bottom: .6rem;
+  color: var(--section-accent, #{$focus});
 
-  &::before {
-    content: '';
-    width: 32px;
-    height: 2px;
-    background-color: currentColor;
-  }
-
-  @include respond-to(lg) {
-    grid-area: eyebrow;
-  }
+  &::before { content: ''; width: 16px; height: 2px; background: currentColor; }
 }
 
-.title {
-  font-size: clamp(3rem, 11vw, 4.5rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  text-wrap: balance;
+.title { font-size: clamp(3rem, 6vw, 5.25rem); text-transform: uppercase; letter-spacing: -.01em; }
+.description { max-width: 27rem; color: var(--section-muted, #{$muted}); }
 
-  @include respond-to(lg) {
-    grid-area: title;
-    max-width: 14ch;
-    font-size: clamp(4rem, 6vw, 5.5rem);
-  }
-}
+.centered {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  justify-content: center;
+  text-align: center;
 
-.side {
-  @include respond-to(lg) {
-    grid-area: side;
-    align-self: end;
-  }
-}
-
-.description {
-  max-width: 32rem;
-  color: rgba($color-pure-white, 0.82);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-
-  @include respond-to(lg) {
-    font-size: 1.125rem;
-  }
-}
-
-.action {
-  margin-top: 24px;
-}
-
-.light {
-  .eyebrow {
-    color: $color-deep-navy;
-
-    &::before {
-      background-color: $color-sport-orange;
-    }
-  }
-
-  .description {
-    color: rgba($color-deep-navy, 0.78);
-  }
+  .eyebrow { justify-content: center; }
 }

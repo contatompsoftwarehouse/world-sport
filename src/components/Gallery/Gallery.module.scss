@@ -1,30 +1,93 @@
-
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 
 .section {
-  --focus-ring: #{$color-deep-navy};
-  --title-max: 20ch;
+  @include section;
+  position: relative;
+  background: $paper;
 
-  @include section-edge;
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: clamp(1rem, 3vw, 2.5rem);
+    background: $white;
+    pointer-events: none;
+  }
 
-  padding-top: calc(72px + var(--section-edge));
-  padding-bottom: calc(80px + var(--section-edge));
+  &::before {
+    top: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 74% 100%, 66% 0);
+  }
 
-  overflow-x: clip;
-  background-color: $color-soft-gray;
-  color: $color-deep-navy;
-
-  @include respond-to(lg) {
-    padding-top: calc(112px + var(--section-edge));
-    padding-bottom: calc(120px + var(--section-edge));
+  &::after {
+    bottom: 0;
+    clip-path: polygon(0 0, 26% 0, 34% 100%, 100% 100%, 0 100%);
   }
 }
 
-.container {
-  @include container;
+.container { @include container; }
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.6rem, 1.25vw, 1.1rem);
+
+  > li { min-width: 0; }
+  > li:first-child { grid-column: span 2; }
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, clamp(10rem, 17vw, 15.5rem));
+
+    > li:first-child { grid-row: span 2; }
+  }
 }
 
-.highlight {
-  @include highlight-underline;
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: $radius-md;
+  background: $dark;
+  cursor: zoom-in;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  &:hover img { transform: scale(1.035); }
+  &:hover .expand, &:focus-visible .expand { background: $lime; color: $ink; }
+
+  .mosaic > li:first-child & { aspect-ratio: 16 / 10; border-radius: $radius-lg; }
+
+  @media (min-width: 900px) {
+    height: 100%;
+    &, .mosaic > li:first-child & { aspect-ratio: auto; }
+  }
+}
+
+.expand {
+  position: absolute;
+  inset: auto .65rem .65rem auto;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba($white, .45);
+  border-radius: $radius-sm;
+  background: rgba($ink, .84);
+  color: $white;
+  transition: background-color .2s, color .2s;
+
+  svg { width: 17px; height: 17px; }
 }

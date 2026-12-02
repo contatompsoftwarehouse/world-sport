@@ -1,66 +1,70 @@
-import { Mail, MapPin, MessageCircle, Navigation } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarDays, Check, Copy, MapPin, MessageCircle, Navigation } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { SectionHeading } from '../SectionHeading/SectionHeading';
-import { ContactItem } from './ContactItem';
-import { locationContent, whatsappUrl } from '../../config/site';
+import { locationContent, venueDetails } from '../../config/site';
 import styles from './Location.module.scss';
 
-const icons = {
-  address: <MapPin />,
-  whatsapp: <MessageCircle />,
-  email: <Mail />,
-} as const;
+const [address, whatsapp] = locationContent.contacts;
 
 export function Location() {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const copied = copyStatus === 'copied';
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(locationContent.fullAddress);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
+  };
+
   return (
     <section id="localizacao" className={styles.section} aria-labelledby="location-title">
       <div className={styles.container}>
-        <SectionHeading
-          id="location-title"
-          tone="light"
-          eyebrow={locationContent.eyebrow}
-          title={
-            <>
-              {locationContent.titleStart}{' '}
-              <span className={styles.highlight}>{locationContent.titleHighlight}</span>
-            </>
-          }
-          description={locationContent.description}
-        />
+        <SectionHeading id="location-title" {...locationContent} />
 
         <div className={styles.layout}>
-          <div className={styles.info}>
-            <ul className={styles.contacts}>
-              {locationContent.contacts.map((contact) => (
-                <li key={contact.id}>
-                  <ContactItem
-                    icon={icons[contact.id]}
-                    label={contact.label}
-                    value={contact.value}
-                    detail={contact.detail}
-                    href={contact.href}
-                    external={contact.external}
-                  />
-                </li>
-              ))}
+          <div className={styles.panel}>
+            <div className={styles.address}>
+              <span className={styles.pin}><MapPin aria-hidden="true" /></span>
+              <h3>{address.value}</h3>
+              <p>{address.detail}</p>
+            </div>
+
+            <ul className={styles.details}>
+              <li>
+                <CalendarDays aria-hidden="true" />
+                <div>
+                  <span>Dias de funcionamento</span>
+                  <strong>{venueDetails.openingDays}</strong>
+                </div>
+              </li>
+              <li>
+                <MessageCircle aria-hidden="true" />
+                <a href={whatsapp.href} target="_blank" rel="noopener noreferrer">
+                  <span>Reservas pelo WhatsApp</span>
+                  <strong>{whatsapp.value}</strong>
+                  <span className="sr-only"> (abre em uma nova aba)</span>
+                </a>
+              </li>
             </ul>
 
-            <div className={styles.actions}>
-              <Button
-                href={locationContent.directionsUrl}
-                external
-                icon={<Navigation aria-hidden="true" />}
-              >
-                {locationContent.directionsCta}
-              </Button>
-              <Button
-                href={whatsappUrl}
-                variant="outline"
-                external
-                icon={<MessageCircle aria-hidden="true" />}
-              >
-                {locationContent.whatsappCta}
-              </Button>
+            <div>
+              <div className={styles.actions}>
+                <Button href={locationContent.directionsUrl} external icon={<Navigation aria-hidden="true" />}>
+                  {locationContent.directionsCta}
+                </Button>
+                <button type="button" className={styles.copy} onClick={copyAddress}>
+                  {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                  {copied ? 'Endereço copiado' : 'Copiar endereço'}
+                </button>
+              </div>
+              <p role="status" className={copyStatus === 'error' ? styles.feedback : 'sr-only'}>
+                {copied && 'O endereço foi copiado.'}
+                {copyStatus === 'error' && 'A cópia falhou. Você pode selecionar o endereço acima.'}
+              </p>
             </div>
           </div>
 

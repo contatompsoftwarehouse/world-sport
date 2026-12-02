@@ -1,40 +1,25 @@
-import { unsplashSrc, unsplashSrcSet } from './images';
+import arena from '../assets/arena.jpg';
+import arenaMobile from '../assets/arena-mobile.jpg';
+import futsal from '../assets/futsal.jpg';
+import volei from '../assets/volei.jpg';
+import basquete from '../assets/basquete.jpg';
+import beachTennis from '../assets/beach-tennis.jpg';
+import futevolei from '../assets/futevolei.jpg';
+import grupo from '../assets/grupo.jpg';
+import heroVolei from '../assets/hero-volei.jpg';
+import heroVoleiMobile from '../assets/hero-volei-mobile.jpg';
+import heroBasquete from '../assets/hero-basquete.jpg';
+import heroBasqueteMobile from '../assets/hero-basquete-mobile.jpg';
 
-const WHATSAPP_NUMBER = '5531999990000';
-const ADDRESS_FULL = 'Rua Oriental, 59 - São Lucas, Belo Horizonte - MG';
-const HERO_PHOTO_ID = 'photo-1560553814-060afcd8904a';
-const HERO_PHOTO_WIDTHS = [640, 1024, 1600, 2400] as const;
+const WHATSAPP_DISPLAY = '(31) 99999-0000';
+const WHATSAPP_NUMBER = `55${WHATSAPP_DISPLAY.replace(/\D/g, '')}`;
+const NEIGHBORHOOD = 'São Lucas';
+const ADDRESS_FULL = `Rua Oriental, 59 - ${NEIGHBORHOOD}, Belo Horizonte - MG`;
 
 export const buildWhatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const whatsappUrl = buildWhatsappUrl('Olá! Gostaria de reservar uma quadra no World Sport.');
-
-type HeroSubject = { src: string; alt: string };
-type Tone = 'sky' | 'peach' | 'mint';
-
-export interface Court {
-  id: string;
-  name: string;
-  description: string;
-  features: readonly string[];
-  tone: Tone;
-  photo: { id: string; alt: string };
-}
-
-export interface Pillar {
-  id: string;
-  title: string;
-  description: string;
-  photo: { id: string; alt: string };
-}
-
-export interface GalleryItem {
-  id: string;
-  photoId: string;
-  alt: string;
-  ratio: string;
-}
 
 export const navItems = [
   { label: 'Início', href: '#inicio' },
@@ -44,170 +29,155 @@ export const navItems = [
   { label: 'Localização', href: '#localizacao' },
 ] as const;
 
-export const heroContent = {
-  eyebrow: 'Seu espaço esportivo',
-  titleStart: 'O próximo jogo começa',
-  titleHighlight: 'aqui.',
-  description:
-    'O World Sport é um espaço para praticar esportes, reunir pessoas e viver novas experiências.',
-  primaryCta: 'Reserve sua quadra',
-  secondaryCta: 'Conheça o espaço',
-  secondaryHref: '#quadras',
-  modalitiesLabel: 'Modalidades',
-  modalities: ['Futsal', 'Vôlei', 'Basquete'],
-  modalitiesNote: 'Quadras para prática e locação',
-  photo: {
-    src: unsplashSrc(HERO_PHOTO_ID, 1600),
-    srcSet: unsplashSrcSet(HERO_PHOTO_ID, HERO_PHOTO_WIDTHS),
-    alt: 'Quadra esportiva',
-    width: 1600,
-    height: 1067,
+const photos = {
+  arena: { src: arena, alt: 'Quadra coberta com piso azul e gol de futsal' },
+  futsal: { src: futsal, alt: 'Jogador com a bola em uma quadra de futsal' },
+  volei: { src: volei, alt: 'Jogadores saltam junto à rede de vôlei' },
+  basquete: { src: basquete, alt: 'Bola de basquete próxima à cesta' },
+  grupo: { src: grupo, alt: 'Amigos reunidos antes de uma partida' },
+};
+
+const courts = {
+  'beach-tennis': {
+    id: 'beach-tennis',
+    name: 'Beach tennis',
+    description: 'Junte a dupla para treinos e partidas na areia.',
+    photo: beachTennis,
   },
-  subject: null as HeroSubject | null,
+  futevolei: {
+    id: 'futevolei',
+    name: 'Futevôlei',
+    description: 'Jogue na areia e pratique seus toques e cabeceios.',
+    photo: futevolei,
+  },
+  volei: {
+    id: 'volei',
+    name: 'Vôlei',
+    description: 'Junte sua equipe para treinos e partidas na rede.',
+    photo: photos.volei.src,
+  },
+  futsal: {
+    id: 'futsal',
+    name: 'Futsal',
+    description: 'Marque um treino ou aquela partida com os amigos.',
+    photo: photos.futsal.src,
+  },
+  basquete: {
+    id: 'basquete',
+    name: 'Basquete',
+    description: 'Treine seus arremessos ou jogue com a turma.',
+    photo: photos.basquete.src,
+  },
+} as const;
+
+export const courtsContent = {
+  title: 'Qual é o seu jogo?',
+  description: 'Escolha a modalidade e consulte os horários disponíveis pelo WhatsApp.',
+  courts: Object.values(courts),
+} as const;
+
+export const venueDetails: { openingDays: string; courtCount: number | null } = {
+  openingDays: 'Terça a domingo',
+  courtCount: 5,
+};
+
+const heroSlides = {
+  futsal: {
+    titleStart: 'O jogo',
+    titleHighlight: 'começa aqui.',
+    description: 'Reúna o time e reserve seu horário para jogar futsal no World Sport.',
+    photo: photos.arena.src,
+    mobilePhoto: arenaMobile,
+  },
+  volei: {
+    titleStart: 'O jogo',
+    titleHighlight: 'é na rede.',
+    description: 'Combine o próximo treino ou marque uma partida de vôlei com a sua equipe.',
+    photo: heroVolei,
+    mobilePhoto: heroVoleiMobile,
+  },
+  basquete: {
+    titleStart: 'A próxima',
+    titleHighlight: 'cesta é sua.',
+    description: 'Treine seus arremessos ou reúna a turma para uma partida de basquete.',
+    photo: heroBasquete,
+    mobilePhoto: heroBasqueteMobile,
+  },
+};
+
+export const heroContent = {
+  slides: [courts.futsal, courts.volei, courts.basquete].map(({ id, name }) => ({ id, name, ...heroSlides[id] })),
 };
 
 export const structureContent = {
-  eyebrow: 'O espaço',
-  titleStart: 'Mais que quadras. Um lugar para',
-  titleHighlight: 'jogar junto.',
-  description:
-    'Praticar esportes, reunir pessoas e viver novas experiências: é isso que move o World Sport.',
-  pillars: [
-    {
-      id: 'praticar',
-      title: 'Praticar',
-      description: 'Quadras para treinar e jogar no seu ritmo, com opção de prática e locação.',
-      photo: { id: 'photo-1720217262350-2dec57765d26', alt: 'Grupo jogando basquete' },
-    },
-    {
-      id: 'reunir',
-      title: 'Reunir',
-      description: 'Um espaço para encontrar a turma, juntar o time e fazer o jogo acontecer.',
-      photo: { id: 'photo-1786025164139-ae27c4aafa3e', alt: 'Grupo em partida de vôlei' },
-    },
-    {
-      id: 'viver',
-      title: 'Viver',
-      description: 'Novas experiências esportivas para quem quer jogar mais e se divertir mais.',
-      photo: { id: 'photo-1535506197904-e5c09c0e5619', alt: 'Grupo reunido em campo' },
-    },
-  ] satisfies readonly Pillar[],
-  banner: {
-    title: 'Pronto para o próximo jogo?',
-    description: 'Chame a gente no WhatsApp e consulte a disponibilidade das quadras.',
-    cta: 'Reservar quadra',
-  },
-};
+  title: 'Um espaço para jogar junto.',
+  description: 'Das peladas entre amigos aos treinos em equipe, encontre espaço para colocar o jogo na agenda.',
+  photo: photos.grupo,
+  services: [
+    { id: 'locacao', title: 'Locação de quadras', description: 'Escolha a modalidade e consulte os horários para o seu grupo.' },
+    { id: 'treinos', title: 'Treinos e partidas', description: 'Organize treinos e jogos na areia ou na quadra, conforme a modalidade.' },
+    { id: 'grupos', title: 'Encontros esportivos', description: 'Combine um jogo com os amigos ou reúna sua equipe.' },
+  ],
+} as const;
 
-export const courtsContent = {
-  titleStart: 'Encontre a',
-  titleHighlight: 'quadra ideal',
-  titleEnd: 'para seu jogo.',
-  description:
-    'Conheça as quadras do World Sport e escolha a modalidade ideal para praticar ou reservar. Fale com a gente pelo WhatsApp para consultar a disponibilidade.',
-  action: 'Falar no WhatsApp',
-  carouselLabel: 'Quadras do World Sport',
-  previousLabel: 'Quadra anterior',
-  nextLabel: 'Próxima quadra',
-  cta: 'Consultar disponibilidade',
-  courts: [
-    {
-      id: 'futsal',
-      name: 'Futsal',
-      description: 'Quadra para partidas, treinos e encontros com a turma.',
-      features: ['Prática', 'Locação'],
-      tone: 'sky',
-      photo: { id: 'photo-1701277050203-eabfa03e64eb', alt: 'Quadra de futsal' },
-    },
-    {
-      id: 'volei',
-      name: 'Vôlei',
-      description: 'Quadra para jogos e treinos de vôlei com a sua equipe.',
-      features: ['Prática', 'Locação'],
-      tone: 'peach',
-      photo: { id: 'photo-1547347298-4074fc3086f0', alt: 'Quadra de vôlei' },
-    },
-    {
-      id: 'basquete',
-      name: 'Basquete',
-      description: 'Quadra para treinos e partidas de basquete.',
-      features: ['Prática', 'Locação'],
-      tone: 'mint',
-      photo: { id: 'photo-1536089760511-ddfd66f75f96', alt: 'Quadra de basquete' },
-    },
-  ] satisfies readonly Court[],
-};
+export const galleryContent = {
+  title: 'O esporte em cena.',
+  items: [
+    { id: 'arena', ...photos.arena },
+    { id: 'volei', ...photos.volei },
+    { id: 'grupo', ...photos.grupo },
+    { id: 'futsal', ...photos.futsal },
+    { id: 'basquete', ...photos.basquete },
+  ],
+  lightbox: {
+    label: 'Galeria de imagens',
+    close: 'Fechar',
+    previous: 'Imagem anterior',
+    next: 'Próxima imagem',
+  },
+} as const;
+
+export type GalleryItem = (typeof galleryContent.items)[number];
+
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS_FULL)}`;
 
 export const locationContent = {
-  eyebrow: 'Localização',
-  titleStart: 'Venha conhecer o',
-  titleHighlight: 'World Sport.',
-  description:
-    'Estamos no bairro São Lucas, em Belo Horizonte. Fale com a gente pelo WhatsApp para combinar sua visita ou reservar uma quadra.',
+  neighborhood: NEIGHBORHOOD,
+  fullAddress: ADDRESS_FULL,
+  title: 'Encontre o World Sport.',
+  description: `Estamos no bairro ${NEIGHBORHOOD}, em Belo Horizonte.`,
   mapTitle: 'Mapa com a localização do World Sport',
   mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_FULL)}&output=embed`,
-  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS_FULL)}`,
+  directionsUrl,
   directionsCta: 'Como chegar',
-  whatsappCta: 'Chamar no WhatsApp',
   contacts: [
     {
       id: 'address',
       label: 'Endereço',
       value: 'Rua Oriental, 59',
-      detail: 'São Lucas, Belo Horizonte - MG',
-      href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS_FULL)}`,
+      detail: `${NEIGHBORHOOD}, Belo Horizonte - MG`,
+      href: directionsUrl,
       external: true,
     },
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      value: '(31) 99999-0000',
+      value: WHATSAPP_DISPLAY,
       detail: 'Reservas e informações',
       href: whatsappUrl,
       external: true,
     },
-    {
-      id: 'email',
-      label: 'E-mail',
-      value: 'contato@worldsport.example',
-      detail: 'Dúvidas e parcerias',
-      href: 'mailto:contato@worldsport.example',
-      external: false,
-    },
   ],
 } as const;
 
-export const galleryContent = {
-  eyebrow: 'Galeria',
-  titleStart: 'Veja o World Sport',
-  titleHighlight: 'em ação.',
-  description: 'Imagens do espaço, das quadras e de quem faz o jogo acontecer.',
-  stripLabel: 'Fotos da galeria',
-  previousLabel: 'Fotos anteriores',
-  nextLabel: 'Próximas fotos',
-  items: [
-    { id: 'g1', photoId: 'photo-1560553814-060afcd8904a', alt: 'Quadra esportiva vazia', ratio: '4 / 5' },
-    { id: 'g2', photoId: 'photo-1720217262350-2dec57765d26', alt: 'Grupo jogando basquete', ratio: '3 / 2' },
-    { id: 'g3', photoId: 'photo-1547347298-4074fc3086f0', alt: 'Mulheres jogando vôlei em quadra coberta', ratio: '1 / 1' },
-    { id: 'g4', photoId: 'photo-1701277050203-eabfa03e64eb', alt: 'Quadra com gol de futsal', ratio: '4 / 5' },
-    { id: 'g5', photoId: 'photo-1536089760511-ddfd66f75f96', alt: 'Linha branca em piso azul de quadra', ratio: '3 / 2' },
-    { id: 'g6', photoId: 'photo-1786025164139-ae27c4aafa3e', alt: 'Partida de vôlei em quadra de madeira', ratio: '1 / 1' },
-    { id: 'g7', photoId: 'photo-1535506197904-e5c09c0e5619', alt: 'Grupo reunido em campo', ratio: '4 / 5' },
-    { id: 'g8', photoId: 'photo-1728971124745-423b12df446d', alt: 'Grupo jogando vôlei', ratio: '3 / 2' },
-  ] satisfies readonly GalleryItem[],
-  lightbox: {
-    label: 'Galeria de fotos',
-    close: 'Fechar',
-    previous: 'Foto anterior',
-    next: 'Próxima foto',
-  },
-};
-
 export const footerContent = {
-  description: 'Complexo esportivo com quadras para prática e locação.',
+  description: 'Cinco quadras para treinos e partidas em Belo Horizonte.',
   navTitle: 'Navegação',
   contactTitle: 'Contato',
-  cta: 'Reservar quadra',
+  socialProfiles: {
+    instagram: '',
+    facebook: '',
+  },
   backToTop: 'Voltar ao topo',
   rights: 'World Sport. Todos os direitos reservados.',
 };
